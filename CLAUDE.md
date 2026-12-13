@@ -12,8 +12,9 @@
   Открывается как есть и локально, и на хостинге.
 - Хостинг — **GitHub Pages**, репозиторий `sccscsasd/pt-taylo`, ветка `main`, корень.
   `git push` = деплой, сборка занимает около минуты.
-- Бэкенд — **Supabase**, проект `ikpxesfkrddixulkjqbx` (организация taylo.co, Free, eu-west-1).
-  Прежний проект `slyksrymqggaujstbocx` удалён 28.10.2026 — см. «Как база поднималась заново».
+- Бэкенд — **Supabase**, проект `wpclevwhzsdcnhsyxynf` (организация fanzie, Free, eu-west-1).
+  Переехал туда 13.12.2026 из `ikpxesfkrddixulkjqbx` (taylo.co) — см. INFRA.md, «Переезд
+  из живой базы». Ещё раньше, 28.10.2026, был удалён `slyksrymqggaujstbocx`.
 - **Колода общая, прогресс личный.** Слова живут в `pt_words` — одна строка на слово
   для всех; в `pt_cards` у человека только прогресс и свои слова. Строка прогресса
   заводится при первой оценке карточки, а не при раздаче колоды.
@@ -858,7 +859,7 @@ jsonb пишется, — так что решение обратимо и де�
 
 ## Supabase
 
-Проект `ikpxesfkrddixulkjqbx`, регион eu-west-1. Публикуемый ключ вшит в `index.html` —
+Проект `wpclevwhzsdcnhsyxynf`, регион eu-west-1. Публикуемый ключ вшит в `index.html` —
 так и задумано, без входа он бесполезен.
 
 ### Как база поднималась заново
@@ -988,7 +989,7 @@ curl -s https://pt.taylo.co/ | sha1sum; git show HEAD:index.html | sha1sum
 
 ```js
 const tok = JSON.parse(localStorage.getItem('supabase.dashboard.auth.token')).access_token;
-await fetch('https://api.supabase.com/v1/projects/slyksrymqggaujstbocx/database/query', {
+await fetch('https://api.supabase.com/v1/projects/wpclevwhzsdcnhsyxynf/database/query', {
   method:'POST',
   headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},
   body: JSON.stringify({ query: '…' })
@@ -1020,7 +1021,7 @@ const fd = new FormData();
 fd.append('metadata', new Blob([JSON.stringify({entrypoint_path:'index.ts', name:'ai', verify_jwt:true})],
                                {type:'application/json'}));
 fd.append('file', new File([bytes], 'index.ts', {type:'text/typescript'}));
-fetch('https://api.supabase.com/v1/projects/slyksrymqggaujstbocx/functions/deploy?slug=ai',
+fetch('https://api.supabase.com/v1/projects/wpclevwhzsdcnhsyxynf/functions/deploy?slug=ai',
       {method:'POST', headers:{'Authorization':'Bearer '+tok}, body: fd});
 ```
 
