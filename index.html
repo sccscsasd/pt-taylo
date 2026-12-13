@@ -3153,9 +3153,16 @@ async function api(path,opt){
   if(auth&&Date.now()>(auth.expires_at||0)-60000){
     if(!await refreshSession()){ signOut(true); throw new Error(T('Сессия истекла — войдите заново')) }
   }
-  const headers=Object.assign({'apikey':SUPA_KEY,'Content-Type':'application/json',
-    'Authorization':'Bearer '+(auth?auth.access_token:SUPA_KEY)},opt.headers||{});
-  return fetch(SUPA_URL+path,Object.assign({},opt,{headers:headers}));
+  const go=()=>fetch(SUPA_URL+path,Object.assign({},opt,{headers:Object.assign(
+    {'apikey':SUPA_KEY,'Content-Type':'application/json',
+     'Authorization':'Bearer '+(auth?auth.access_token:SUPA_KEY)},opt.headers||{})}));
+  const r=await go();
+  // Токен не истёк, а сервер его не признаёт: его выдал другой проект (переезд
+  // базы) или сессию отозвали. Один раз пробуем обновить, не вышло — на вход.
+  // Кеш и очередь при этом остаются под user_id и уедут после нового входа.
+  if(r.status!==401||!auth) return r;
+  if(!await refreshSession()){ signOut(true); throw new Error(T('Сессия истекла — войдите заново')) }
+  return go();
 }
 async function errText(r){
   let d={}; try{ d=await r.json() }catch(e){}
