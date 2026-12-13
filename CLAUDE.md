@@ -13,7 +13,7 @@
 - Хостинг — **GitHub Pages**, репозиторий `sccscsasd/pt-taylo`, ветка `main`, корень.
   `git push` = деплой, сборка занимает около минуты.
 - Бэкенд — **Supabase**, проект `wpclevwhzsdcnhsyxynf` (организация fanzie, Free, eu-west-1).
-  Переехал туда 13.12.2026 из `ikpxesfkrddixulkjqbx` (taylo.co) — см. INFRA.md, «Переезд
+  Переехал туда 13.12.2026 из `ikpxesfkrddixulkjqbx` (taylo.co, удалён в тот же день) — см. INFRA.md, «Переезд
   из живой базы». Ещё раньше, 28.10.2026, был удалён `slyksrymqggaujstbocx`.
 - **Колода общая, прогресс личный.** Слова живут в `pt_words` — одна строка на слово
   для всех; в `pt_cards` у человека только прогресс и свои слова. Строка прогресса
